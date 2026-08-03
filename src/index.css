@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Reset & Base ──────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #0A2947;
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #F3E4C9;
+    color: #0A2947;
+  }
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #060E18; }
+::-webkit-scrollbar-thumb { background: #143D68; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2196F3; }
+
+/* ─── Typography Utilities ──────────────────────────────────────────────────── */
+.label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D3D4C0;
+}
+
+.label-blue {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #64B5F6;
+}
+
+/* ─── Layout Primitives ─────────────────────────────────────────────────────── */
+.container-tight {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container-tight { padding-inline: 2.5rem; }
+}
+
+/* ─── Card Components ───────────────────────────────────────────────────────── */
+/* Clean solid card — no blur, no gradient, no glass */
+.card {
+  background-color: #0E3257;
+  border: 1px solid rgba(211, 212, 192, 0.1);
+  border-radius: 8px;
+  transition: border-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(211, 212, 192, 0.22);
+}
+
+.card-dark {
+  background-color: #060E18;
+  border: 1px solid rgba(211, 212, 192, 0.08);
+  border-radius: 8px;
+  transition: border-color 0.2s ease;
+}
+
+.card-dark:hover {
+  border-color: rgba(33, 150, 243, 0.3);
+}
+
+/* ─── Rule / Divider ────────────────────────────────────────────────────────── */
+.rule {
+  border: none;
+  border-top: 1px solid rgba(211, 212, 192, 0.1);
+  margin: 0;
+}
+
+/* ─── Button Components ─────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0A2947;
+  background-color: #F3E4C9;
+  border: 1px solid #F3E4C9;
+  border-radius: 4px;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #D3D4C0;
+  background-color: transparent;
+  border: 1px solid rgba(211, 212, 192, 0.2);
+  border-radius: 4px;
+  letter-spacing: -0.01em;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(211, 212, 192, 0.4);
+  color: #ffffff;
+}
+
+/* ─── Stat Number ───────────────────────────────────────────────────────────── */
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* ─── Section Dividers ──────────────────────────────────────────────────────── */
+.section-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #64B5F6;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+/* ─── Input Fields ──────────────────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.8125rem;
+  font-family: inherit;
+  color: #e2e8f0;
+  background-color: #060E18;
+  border: 1px solid rgba(211, 212, 192, 0.15);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field:focus {
+  border-color: #2196F3;
+}
+
+.field::placeholder {
+  color: #6B7D90;
+}
+
+/* ─── Prose Typography ──────────────────────────────────────────────────────── */
+.prose-dark {
+  color: #8E9BAE;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* ─── Marquee ───────────────────────────────────────────────────────────────── */
+.marquee-container {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+/* ─── Responsive Grids ──────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .cta-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+}
+
